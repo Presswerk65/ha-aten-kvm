@@ -1,5 +1,7 @@
 # ATEN KVM RS-232 for Home Assistant
 
+<img src="custom_components/aten_kvm/brand/icon.png" alt="ATEN" width="128">
+
 Home Assistant custom integration for switching compatible ATEN KVMs over RS-232. It works with local serial ports and Home Assistant Connect AUX-2 serial proxies.
 
 The integration supports two-input KVMs that accept ATEN's `open`, `sw i01` / `sw i02`, and `close` commands and confirm them with `Command OK`. The CS1942DP and CS1944DP are documented examples of this command set. Other models must support the same commands and serial settings; the integration does not detect or query the KVM model.
@@ -46,5 +48,6 @@ Run the protocol tests with `pytest -q`. Tags named `vX.Y.Z` are published as Gi
 
 ## References
 
+- [ATEN logo](https://www.aten.com/file/template/1/images/logo_white.png)
 - [ATEN CS1942DP / CS1944DP RS-232 command reference](https://www.42u.com/pdf/cs1942dp-cs1944dp_rs232_um_w_2018_04_13.pdf)
 - [Home Assistant Connect AUX-2 serial control](https://support.nabucasa.com/hc/en-us/articles/40528797748125-Controlling-devices-over-serial-RS-232)
