@@ -1,0 +1,12 @@
+{
+  "domain": "aten_cs1942dp",
+  "name": "ATEN CS1942DP KVM",
+  "codeowners": ["@Presswerk65"],
+  "config_flow": true,
+  "dependencies": ["usb"],
+  "documentation": "https://github.com/Presswerk65/ha-aten-cs1942dp",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "requirements": ["serialx==1.15.1"],
+  "version": "0.1.0"
+}
