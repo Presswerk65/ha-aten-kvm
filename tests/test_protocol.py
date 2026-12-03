@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.aten_cs1942dp.protocol import (
+from custom_components.aten_kvm.protocol import (
     AtenCommandError,
     switch_command,
     validate_response,

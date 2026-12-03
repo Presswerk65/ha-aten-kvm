@@ -1,7 +1,7 @@
 {
   "name": "ATEN KVM",
   "content_in_root": false,
-  "domains": ["aten_cs1942dp"],
+  "domains": ["aten_kvm"],
   "homeassistant": "2026.9.0",
   "render_readme": true
 }

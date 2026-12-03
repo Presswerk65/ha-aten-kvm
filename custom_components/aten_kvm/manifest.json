@@ -1,5 +1,5 @@
 {
-  "domain": "aten_cs1942dp",
+  "domain": "aten_kvm",
   "name": "ATEN KVM",
   "codeowners": ["@Presswerk65"],
   "config_flow": true,

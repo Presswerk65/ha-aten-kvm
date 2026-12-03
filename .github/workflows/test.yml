@@ -19,8 +19,8 @@ jobs:
       - name: Validate metadata
         run: |
           python -m json.tool hacs.json >/dev/null
-          python -m json.tool custom_components/aten_cs1942dp/manifest.json >/dev/null
-          python -m json.tool custom_components/aten_cs1942dp/strings.json >/dev/null
+          python -m json.tool custom_components/aten_kvm/manifest.json >/dev/null
+          python -m json.tool custom_components/aten_kvm/strings.json >/dev/null
       - name: Compile integration
         run: python -m compileall -q custom_components tests
       - name: Run tests

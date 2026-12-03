@@ -1,6 +1,6 @@
 """Constants for the ATEN KVM integration."""
 
-DOMAIN = "aten_cs1942dp"
+DOMAIN = "aten_kvm"
 CONF_DEVICE = "device"
 PORT_OPTIONS = {"Port 1": "i01", "Port 2": "i02"}
 BAUDRATE = 19200
