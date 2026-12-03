@@ -42,6 +42,19 @@ The repository must be created and pushed to GitHub before this URL can be insta
 
 ATEN's compatible two-input command set uses `open` to enable serial control, `sw i01` / `sw i02` to switch input, and `close` to end serial control. Commands end with CR/LF and successful commands return `Command OK`. This integration opens the serial-control link only while executing an action, preserving front-panel and hotkey control between actions.
 
+## Troubleshooting
+
+If setup fails with "Failed to connect", the Home Assistant log contains the reason. For full serial traces, enable debug logging:
+
+```yaml
+logger:
+  logs:
+    custom_components.aten_kvm: debug
+```
+
+- `No reply from the KVM` – nothing was received: check the cable, the TX/RX switch position on AUX-2 (or use a null-modem adapter), and the baud rate.
+- `did not confirm ... (received b'...')` – data arrived but no `Command OK`; garbled bytes usually indicate a wrong baud rate or serial settings.
+
 ## Development and release
 
 Run the protocol tests with `pytest -q`. Tags named `vX.Y.Z` are published as GitHub Releases by the included workflow. HACS discovers this repository after it is added as a custom repository; listing it in the default HACS store requires a separate HACS default integration submission.

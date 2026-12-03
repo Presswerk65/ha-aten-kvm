@@ -7,7 +7,7 @@ from contextlib import suppress
 from typing import TYPE_CHECKING
 
 from .const import BAUDRATE, SERIAL_TIMEOUT
-from .protocol import AtenCommandError, switch_command, validate_response
+from .protocol import AtenCommandError, async_send_command, switch_command
 
 if TYPE_CHECKING:
     import serialx
@@ -31,7 +31,7 @@ class AtenKVM:
 
         async with self._lock:
             try:
-                async with asyncio.timeout(SERIAL_TIMEOUT):
+                async with asyncio.timeout(SERIAL_TIMEOUT * 4):
                     async with serialx.async_serial_for_url(
                         self.device,
                         baudrate=BAUDRATE,
@@ -61,9 +61,7 @@ class AtenKVM:
 
     @staticmethod
     async def _async_send(connection: serialx.AsyncSerial, command: bytes) -> None:
-        await connection.write(command)
-        response = await connection.readline()
-        validate_response(response)
+        await async_send_command(connection, command, SERIAL_TIMEOUT)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

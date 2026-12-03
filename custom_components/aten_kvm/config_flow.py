@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 
 import serialx
 import voluptuous as vol
 from homeassistant import config_entries
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.selector import SerialPortSelector
 
 from .const import BAUDRATE, CONF_DEVICE, DOMAIN, SERIAL_TIMEOUT
-from .protocol import AtenCommandError, validate_response
+from .protocol import AtenCommandError, async_send_command
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class AtenKVMConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -26,9 +28,11 @@ class AtenKVMConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             self._async_abort_entries_match({CONF_DEVICE: device})
             try:
                 await self._async_test_connection(device)
-            except (OSError, TimeoutError, serialx.SerialException, AtenCommandError):
+            except (OSError, TimeoutError, serialx.SerialException, AtenCommandError) as err:
+                _LOGGER.warning("Could not communicate with KVM on %s: %s", device, err)
                 errors["base"] = "cannot_connect"
             except Exception:
+                _LOGGER.exception("Unexpected error testing KVM on %s", device)
                 errors["base"] = "unknown"
             else:
                 return self.async_create_entry(
@@ -46,14 +50,12 @@ class AtenKVMConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     async def _async_test_connection(device: str) -> None:
-        async with asyncio.timeout(SERIAL_TIMEOUT):
+        async with asyncio.timeout(SERIAL_TIMEOUT * 3):
             async with serialx.async_serial_for_url(
                 device,
                 baudrate=BAUDRATE,
                 read_timeout=SERIAL_TIMEOUT,
                 write_timeout=SERIAL_TIMEOUT,
             ) as connection:
-                await connection.write(b"open\r\n")
-                validate_response(await connection.readline())
-                await connection.write(b"close\r\n")
-                validate_response(await connection.readline())
+                await async_send_command(connection, b"open\r\n", SERIAL_TIMEOUT)
+                await async_send_command(connection, b"close\r\n", SERIAL_TIMEOUT)
