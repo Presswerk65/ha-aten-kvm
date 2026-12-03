@@ -1,4 +1,4 @@
-"""Select platform for the ATEN CS1942DP integration."""
+"""Select platform for the ATEN KVM integration."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from . import AtenCS1942DP
+from . import AtenKVM
 from .const import DOMAIN
 
 
@@ -28,14 +28,14 @@ class AtenPortSelect(SelectEntity):
     _attr_options = ["computer_1", "computer_2"]
     _attr_icon = "mdi:video-input-hdmi"
 
-    def __init__(self, entry: ConfigEntry, device: AtenCS1942DP) -> None:
+    def __init__(self, entry: ConfigEntry, device: AtenKVM) -> None:
         self._device = device
         self._attr_unique_id = f"{entry.entry_id}_active_computer"
         self._attr_device_info = {
             "identifiers": {(DOMAIN, entry.entry_id)},
             "manufacturer": "ATEN",
-            "model": "CS1942DP",
-            "name": "ATEN CS1942DP",
+            "model": "Two-input RS-232 KVM",
+            "name": "ATEN KVM",
         }
         self._attr_current_option = "computer_1"
 

@@ -1,4 +1,4 @@
-"""Constants for the ATEN CS1942DP integration."""
+"""Constants for the ATEN KVM integration."""
 
 DOMAIN = "aten_cs1942dp"
 CONF_DEVICE = "device"

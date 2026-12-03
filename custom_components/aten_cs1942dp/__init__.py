@@ -1,4 +1,4 @@
-"""ATEN CS1942DP Home Assistant integration."""
+"""ATEN KVM Home Assistant integration."""
 
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ if TYPE_CHECKING:
 PLATFORMS = ["select"]
 
 
-class AtenCS1942DP:
-    """Communicate with an ATEN CS1942DP over RS-232."""
+class AtenKVM:
+    """Communicate with a compatible ATEN KVM over RS-232."""
 
     def __init__(self, device: str) -> None:
         self.device = device
@@ -68,7 +68,7 @@ class AtenCS1942DP:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up the KVM from a config entry."""
-    device = AtenCS1942DP(entry.data["device"])
+    device = AtenKVM(entry.data["device"])
     entry.runtime_data = device
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True

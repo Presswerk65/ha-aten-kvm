@@ -1,5 +1,5 @@
 {
-  "name": "ATEN CS1942DP KVM",
+  "name": "ATEN KVM",
   "content_in_root": false,
   "domains": ["aten_cs1942dp"],
   "homeassistant": "2026.9.0",

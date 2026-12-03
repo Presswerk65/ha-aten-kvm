@@ -1,4 +1,4 @@
-"""ATEN CS1942DP RS-232 protocol helpers."""
+"""ATEN KVM RS-232 protocol helpers."""
 
 class AtenCommandError(Exception):
     """Raised when the KVM rejects or does not answer a command."""
@@ -7,7 +7,7 @@ class AtenCommandError(Exception):
 def switch_command(port: int) -> bytes:
     """Build the switch command for a one-based KVM input port."""
     if port not in (1, 2):
-        raise ValueError("The CS1942DP only has ports 1 and 2")
+        raise ValueError("This integration supports ports 1 and 2 only")
     return f"sw i{port:02d}\r\n".encode("ascii")
 
 

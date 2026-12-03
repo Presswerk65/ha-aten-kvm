@@ -1,4 +1,4 @@
-"""Config flow for the ATEN CS1942DP integration."""
+"""Config flow for the ATEN KVM integration."""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ from .const import BAUDRATE, CONF_DEVICE, DOMAIN, SERIAL_TIMEOUT
 from .protocol import AtenCommandError, validate_response
 
 
-class AtenCS1942DPConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Handle setup for an ATEN CS1942DP."""
+class AtenKVMConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+    """Handle setup for a compatible ATEN KVM."""
 
     VERSION = 1
 
@@ -32,7 +32,7 @@ class AtenCS1942DPConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "unknown"
             else:
                 return self.async_create_entry(
-                    title="ATEN CS1942DP",
+                    title="ATEN KVM",
                     data={CONF_DEVICE: device},
                 )
 
