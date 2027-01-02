@@ -32,8 +32,6 @@ The documented CS1942DP/CS1944DP command set uses `19200` baud, `8` data bits, n
 3. Install **ATEN KVM** and restart Home Assistant.
 4. Add the integration from **Settings > Devices & services** and choose the serial port connected to the KVM.
 
-The repository must be created and pushed to GitHub before this URL can be installed.
-
 ## Entities
 
 - `select.aten_kvm_active_computer`

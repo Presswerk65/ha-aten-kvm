@@ -1,0 +1,32 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This serial port is already configured."
+    },
+    "error": {
+      "cannot_connect": "Could not communicate with the KVM. Check the serial cable, TX/RX switch, and port settings.",
+      "unknown": "Unexpected error while connecting to the KVM."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "device": "Serial port"
+        },
+        "data_description": {
+          "device": "Choose the RS-232 port connected to the KVM. AUX-2 serial proxies are listed here."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "active_computer": {
+        "name": "Active computer",
+        "state": {
+          "computer_1": "Computer 1",
+          "computer_2": "Computer 2"
+        }
+      }
+    }
+  }
+}
